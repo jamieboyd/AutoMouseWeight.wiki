@@ -4,9 +4,7 @@ AutoMouseWeight is Raspberry Pi Python Program to automatically weigh and log we
 
 AutoMouseWeight uses the [HX711 C++ Python module](https://github.com/jamieboyd/GPIO_Thread) and the [RFIDTagReader](https://github.com/jamieboyd/RFIDTagReader). There is a [youTube movie](https://www.youtube.com/watch?v=cj43hAdYo34) demonstrating the electronics setup.
 
-The basic setup of the electronics and hardware and use of the system to weight mice has been published in [this paper](https://www.sciencedirect.com/science/article/pii/S0165027017301218).
-Automating mouse weighing in group homecages with Raspberry Pi micro-computers
-Omid Noorshams, Jamie D. Boyd, and Timothy H. Murphy, Journal of Neuroscience Methods, 2017 Jun 15;285:1-5
+The basic setup of the electronics and hardware and use of the system to weight mice has been published [Automating mouse weighing in group homecages with Raspberry Pi micro-computers. Omid Noorshams Jamie D. Boyd, and Timothy H. Murphy: Journal of Neuroscience Methods, 2017 Jun 15;285:1-5(https://www.sciencedirect.com/science/article/pii/S0165027017301218).
 This is an improved version of the software used in the paper.
 
 The STL files included here were created by Omid Noorshams and are for 3D printing of a tunnel that rests on the load cell and related couplers, plus a holder for an ID-20LA. Their use is explained in the paper linked above. 
