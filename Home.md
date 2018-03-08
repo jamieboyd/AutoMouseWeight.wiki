@@ -4,7 +4,7 @@ AutoMouseWeight is Raspberry Pi Python Program to automatically weigh and log we
 
 AutoMouseWeight uses the [HX711 C++ Python module](https://github.com/jamieboyd/GPIO_Thread) and the [RFIDTagReader](https://github.com/jamieboyd/RFIDTagReader). There is a [youTube movie](https://www.youtube.com/watch?v=cj43hAdYo34) demonstrating the electronics setup.
 
-The basic setup of the electronics and hardware and use of the system to weight mice has been published:
+The basic setup of the electronics and hardware and the use of the system to log mice weights has been published:
 
 [Automating mouse weighing in group homecages with Raspberry Pi micro-computers. Omid Noorshams Jamie D. Boyd, and Timothy H. Murphy: Journal of Neuroscience Methods, 2017 Jun 15;285:1-5](https://www.sciencedirect.com/science/article/pii/S0165027017301218).
 
@@ -38,14 +38,14 @@ Upon being started, AutoMouseWeight tares the scale, and opens a binary data fil
 The basic program flow is as follows. Whenever a tag is read by the tag reader, the program records the tag ID number and the time, and starts the scale collecting weight data as fast as it can. This is done on a separate thread from the main program in C module. The scale keeps reading weights into the array until the array is full, or until the tag goes out of range and the scale reads leads than kMINWEIGHT, or until a different tag is read by the tag reader. The tag ID and the time stamp are then printed to the data file, followed by the contents of the data array up to the point where the scale was stopped.
 
 The collection of data can be interrupted with ctrl-c. This brings up the ScaleRunner function which presents a text based menu with the following options:
-#0 to tare
-#1 to weigh once
-#2 for avg of 10 readings
-#3 to turn OFF the scale
-#4 to turn ON the scale
-#5 for threaded read
-#6 to quit ScaleRunner
-#7 to quit AutoMouseWeight program
+0. to tare
+1. to weigh once
+2. for avg of 10 readings
+3. to turn OFF the scale
+4. to turn ON the scale
+5. for threaded read
+6. to quit ScaleRunner
+7. to quit AutoMouseWeight program
 
 This can be used for testing the scale at any time. It may be useful to tare the scale from time to time. With mice, for instance, bits of bedding may be deposited in the scale chamber. Taring the scale at the start of every day could be added to the program. Selecting 6 will quit the scaleRunner function and return to collecting weight data. Selecting 7 will exit the AutoMouseWeight program, first closing the currently open data file.
 
