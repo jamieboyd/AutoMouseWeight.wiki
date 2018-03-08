@@ -12,7 +12,7 @@ This is an improved version of the software used in the paper.
 
 The STL files included here were created by Omid Noorshams and are for 3D printing of a tunnel that rests on the load cell and related couplers, plus a holder for an ID-20LA. Their use is explained in the paper linked above. 
 
-### Settings From Constants
+## Settings From Constants
 At the top of AutoMouseWeight.py are some constants that need to be set before running the program.
 ### Settings for Running the Program
 * kCAGE_NAME       cage name will be included in the name of the data files printed by AutoMouseWeight. 
@@ -38,6 +38,7 @@ Upon being started, AutoMouseWeight tares the scale, and opens a binary data fil
 The basic program flow is as follows. Whenever a tag is read by the tag reader, the program records the tag ID number and the time, and starts the scale collecting weight data as fast as it can. This is done on a separate thread from the main program in C module. The scale keeps reading weights into the array until the array is full, or until the tag goes out of range and the scale reads leads than kMINWEIGHT, or until a different tag is read by the tag reader. The tag ID and the time stamp are then printed to the data file, followed by the contents of the data array up to the point where the scale was stopped.
 
 The collection of data can be interrupted with ctrl-c. This brings up the ScaleRunner function which presents a text based menu with the following options:
+
 0. to tare
 1. to weigh once
 2. for avg of 10 readings
